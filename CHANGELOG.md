@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/web-library`, newest first.
 
+## 0.12.1
+
+isSoftNavigation reads the clock only once a soft navigation began, so pages using it prerender with Cache Components (no Date.now() during the server render).
+
 ## 0.12.0
 
 newTab and leavesSite take the site's own domains: links to them and their subdomains stay in the same tab.
