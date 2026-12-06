@@ -9,6 +9,14 @@ import {
 
 afterEach(() => vi.useRealTimers());
 
+test("before any soft navigation, the clock isn't read (a prerender with Cache Components refuses it)", () => {
+  delete (globalThis as Record<symbol, unknown>)[Symbol.for("@sharadox/web-library/soft-navigation")];
+  const now = vi.spyOn(Date, "now");
+  expect(isSoftNavigation()).toBe(false);
+  expect(now).not.toHaveBeenCalled();
+  now.mockRestore();
+});
+
 test("a soft navigation lasts its window, then ends", () => {
   vi.useFakeTimers({ now: 1000 });
   expect(isSoftNavigation()).toBe(false);
