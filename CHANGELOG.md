@@ -21,3 +21,61 @@ Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only
 ## 0.10.0
 
 `identifier/uuid-version-7`: `uuidVersion7()`, a new UUID version 7 (time first, so identifiers sort by when they were made).
+
+## 0.9.0
+
+- Shared helpers: separated, twoDigits, clientAddress (0.9.0) (#35)
+
+## 0.8.1
+
+- Workflows from the shared source (#29)
+- Workflows from the shared source (#30)
+- Latest Sharadox libraries: type-script-configuration-web-library ^0.2.1 (#33)
+
+## 0.8.0
+
+- New tab: links that leave the site (0.8.0) (#27)
+
+## 0.7.0
+
+- One shared separator: · (0.7.0) (#23)
+
+## 0.6.1
+
+- isOnScreen; the soft-navigation mark can be cleared (0.6.1) (#21)
+
+## 0.6.0
+
+- Security policy; shared actions 0.1.6 (third-party actions pinned) (#17)
+- Soft navigation signal (0.6.0) (#19)
+
+## 0.5.1
+
+- American English; engines follows the Node.js LTS (#15)
+
+## 0.5.0
+
+- Development branch flow through Sharadox/git-hub-action-library (#11)
+- General utilities only (0.5.0) (#13)
+
+## 0.4.1
+
+- Author contact is contact@sharadox.com (0.4.1) (#9)
+
+## 0.4.0
+
+- Fixed default style, cookie consent and active section (0.4.0) (#7)
+
+## 0.3.0
+
+- Marquee hook: an endless strip you can also drag (0.3.0) (#5)
+
+## 0.2.0
+
+- Start @sharadox/web-library from the Sharadox library template
+- First building blocks, taken from the Sharadox and Eduardo's sites (#1)
+- Styles, remembered language, tilt and count-up (0.2.0) (#3)
+
+## 0.1.0
+
+- Initial commit
