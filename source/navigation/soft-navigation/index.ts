@@ -31,7 +31,9 @@ export function beginSoftNavigation(durationMilliseconds = 2000): void {
  * const [skipEntrance] = useState(isSoftNavigation);
  */
 export function isSoftNavigation(): boolean {
-  return Date.now() < ((globalThis as Store)[KEY] ?? 0);
+  // The clock is read only once a soft navigation began: never on the server, where a prerender refuses it.
+  const until = (globalThis as Store)[KEY];
+  return until !== undefined && Date.now() < until;
 }
 
 /**
