@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/web-library",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "General TypeScript utilities shared by every Sharadox library and application: type guards, class names, HTML escaping, text joining, identifiers, math helpers, security headers and exhaustiveness checks.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",

@@ -10,4 +10,9 @@ export interface ContentSecurityPolicyOptions {
   form?: readonly string[];
   /** The local development server: evaluating code allowed (React's debugging), and no upgrade to https. */
   development?: boolean;
+  /**
+   * Allow the Vercel Toolbar (Vercel's documented sources; style elements by `'unsafe-inline'` instead of the nonce).
+   * For preview deployments only, never production. Default false: the policy stays strict.
+   */
+  vercelToolbar?: boolean;
 }
