@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/web-library`, newest first.
 
+## 0.13.0
+
+A strict Content-Security-Policy builder with per-response nonces (security/content-security-policy) and the security headers for sites that hold secrets (security/security-header).
+
 ## 0.12.1
 
 isSoftNavigation reads the clock only once a soft navigation began, so pages using it prerender with Cache Components (no Date.now() during the server render).
