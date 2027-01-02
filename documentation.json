@@ -1,0 +1,613 @@
+{
+  "name": "@sharadox/web-library",
+  "description": "General TypeScript utilities shared by every Sharadox library and application: type guards, class names, HTML escaping, text joining, identifiers, math helpers, security headers and exhaustiveness checks.",
+  "homepage": "https://sharadox.com/en/documentation/web-library",
+  "install": "pnpm add @sharadox/web-library",
+  "guide": "The small, general utilities every Sharadox library and application imports, so even one-liners are written once: type guards, class names, HTML escaping, joining labels, math helpers and exhaustiveness checks. No dependencies.\n\nTopic code lives in its own libraries. This package used to hold it up to version 0.4. Each topic's new home:\n\n| Topic                                                                   | Library                                      |\n| ----------------------------------------------------------------------- | -------------------------------------------- |\n| Languages, translations, locale redirects and links                     | `@sharadox/internationalization-web-library` |\n| Page metadata, sitemap, robots, manifest, structured data, share images | `@sharadox/metadata-web-library`             |\n| Styles (themes)                                                         | `@sharadox/style-web-library`                |\n| Cookie consent                                                          | `@sharadox/consent-web-library`              |\n| Reveal, scroll-lit words, in-view, count-up, marquee                    | `@sharadox/animation-web-library`            |\n| Smooth scrolling, active section                                        | `@sharadox/scroll-web-library`               |\n| Spotlight, tilt, custom cursor                                          | `@sharadox/pointer-web-library`              |\n| Bot checks, rate limit, contact forms                                   | `@sharadox/form-web-library`                 |\n| Time zones, opening hours, sunrise and sunset                           | `@sharadox/time-web-library`                 |\n| Playwright helpers and shared test suites                               | `@sharadox/test-web-library`                 |",
+  "modules": [
+    {
+      "name": "assert/never",
+      "summary": "",
+      "exports": [
+        {
+          "name": "assertNever",
+          "kind": "function",
+          "import": "@sharadox/web-library/assert/never",
+          "signatures": ["assertNever(value: never): never"],
+          "summary": "Marks code that can't be reached when every case of a union is handled: TypeScript reports an error if a case\nis added and forgotten, and calling it at run time throws.",
+          "examples": [
+            "switch (kind) {\n  case \"a\": return 1;\n  case \"b\": return 2;\n  default: return assertNever(kind);\n}"
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "class-name",
+      "summary": "",
+      "exports": [
+        {
+          "name": "classNames",
+          "kind": "function",
+          "import": "@sharadox/web-library/class-name",
+          "signatures": ["classNames(...names: (string | false | null | undefined)[]): string"],
+          "summary": "Joins the class names that are set, skipping `false`, `null`, `undefined` and empty strings.",
+          "examples": ["classNames(\"button\", isActive && \"active\", undefined); // \"button active\" or \"button\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "graphics/web-gl-support",
+      "summary": "",
+      "exports": [
+        {
+          "name": "supportsWebGl",
+          "kind": "function",
+          "import": "@sharadox/web-library/graphics/web-gl-support",
+          "signatures": ["supportsWebGl(): boolean"],
+          "summary": "Whether this browser can create a WebGL context (2 or 1). False when it can't or refuses (old devices, WebGL turned\noff or blocked) and outside a browser: show a still fallback instead of a WebGL scene, which would otherwise fail\nto start.",
+          "examples": [
+            "const [webGl] = useState(supportsWebGl); // in a client component\nreturn webGl ? <Scene /> : <Fallback />;"
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "html/escape",
+      "summary": "",
+      "exports": [
+        {
+          "name": "escapeHtml",
+          "kind": "function",
+          "import": "@sharadox/web-library/html/escape",
+          "signatures": ["escapeHtml(text: string): string"],
+          "summary": "Escapes text for safe use inside HTML, for example user input in an email body.",
+          "examples": [
+            "escapeHtml(`<b>\"Tom\" & 'Jerry'</b>`); // \"&lt;b&gt;&quot;Tom&quot; &amp; &#39;Jerry&#39;&lt;/b&gt;\""
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "identifier/uuid-version-7",
+      "summary": "",
+      "exports": [
+        {
+          "name": "uuidVersion7",
+          "kind": "function",
+          "import": "@sharadox/web-library/identifier/uuid-version-7",
+          "signatures": ["uuidVersion7(properties?: { now?: number; random?: Uint8Array<ArrayBufferLike> }): string"],
+          "summary": "A new UUID version 7 (RFC 9562): the time in milliseconds first, then random bits, so identifiers sort by when\nthey were made and never repeat. For example a contact form's conversation identifier.",
+          "examples": ["uuidVersion7(); // \"019a8f3c-6b2e-7c41-9d03-5e1f2a7b8c90\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "layout/on-screen",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isOnScreen",
+          "kind": "function",
+          "import": "@sharadox/web-library/layout/on-screen",
+          "signatures": ["isOnScreen(element: Measurable): boolean"],
+          "summary": "Whether any part of an element is inside the viewport right now.",
+          "examples": ["if (isOnScreen(card)) card.classList.add(\"shown\");"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "math/clamp",
+      "summary": "",
+      "exports": [
+        {
+          "name": "clamp",
+          "kind": "function",
+          "import": "@sharadox/web-library/math/clamp",
+          "signatures": ["clamp(value: number, minimum: number, maximum: number): number"],
+          "summary": "Keeps a value between a minimum and a maximum.",
+          "examples": ["clamp(5, 0, 1); // 1"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "math/pseudo-random",
+      "summary": "",
+      "exports": [
+        {
+          "name": "pseudoRandom",
+          "kind": "function",
+          "import": "@sharadox/web-library/math/pseudo-random",
+          "signatures": ["pseudoRandom(seed: number): number"],
+          "summary": "A deterministic number in [0, 1) for a seed: the same seed always gives the same value, so renders are stable.",
+          "examples": ["pseudoRandom(3) === pseudoRandom(3); // true"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "math/radians",
+      "summary": "",
+      "exports": [
+        {
+          "name": "radians",
+          "kind": "function",
+          "import": "@sharadox/web-library/math/radians",
+          "signatures": ["radians(degrees: number): number"],
+          "summary": "Converts degrees to radians.",
+          "examples": ["radians(180); // Math.PI"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "navigation/new-tab",
+      "summary": "",
+      "exports": [
+        {
+          "name": "leavesSite",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/new-tab",
+          "signatures": ["leavesSite(href: string, properties?: SameSiteOptions): boolean"],
+          "summary": "Whether a link leaves the site: anything that isn't one of its own paths (`/…`), sections (`#…`), relative\naddresses, or web addresses on its own `domains` (and their subdomains). Other sites, and the apps that handle\nemail, phones, messages and maps (`mailto:`, `tel:`, `sms:`, a map link), all leave it.",
+          "examples": [
+            "leavesSite(\"mailto:ana@example.com\"); // true\nleavesSite(\"/en/privacy\"); // false\nleavesSite(\"https://account.luispiresdecor.com\", { domains: [\"luispiresdecor.com\"] }); // false"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "newTab",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/new-tab",
+          "signatures": [
+            "newTab(href: string, options?: SameSiteOptions): { target?: \"_blank\"; rel?: \"noopener noreferrer\" }"
+          ],
+          "summary": "The attributes that open a link in a new tab when it leaves the site (see `leavesSite`), so the visitor keeps the\npage where they were while an email web app, a map or another site opens beside it; nothing for the site's own\nlinks, including those on its own `domains`. `noopener noreferrer` keeps the new page from reaching back into\nthis one.",
+          "examples": [
+            "<a href={href} {...newTab(href)}>…</a>\n<a href={href} {...newTab(href, { domains: [\"luispiresdecor.com\"] })}>…</a>"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "SameSiteOptions",
+          "kind": "interface",
+          "import": "@sharadox/web-library/navigation/new-tab/type",
+          "signatures": ["interface SameSiteOptions"],
+          "summary": "The site's own domains: links to them, or to any of their subdomains, stay in the same tab.",
+          "examples": [],
+          "members": [
+            {
+              "name": "domains",
+              "type": "readonly string[]",
+              "optional": true,
+              "summary": "`[\"luispiresdecor.com\"]` also covers `account.luispiresdecor.com` and every preview under it.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "navigation/soft-navigation",
+      "summary": "",
+      "exports": [
+        {
+          "name": "SOFT_NAVIGATION_ATTRIBUTE",
+          "kind": "constant",
+          "import": "@sharadox/web-library/navigation/soft-navigation",
+          "signatures": ["SOFT_NAVIGATION_ATTRIBUTE: \"data-soft-navigation\""],
+          "summary": "The attribute a document gets when it was rendered by a soft navigation.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "beginSoftNavigation",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/soft-navigation",
+          "signatures": ["beginSoftNavigation(durationMilliseconds?: number): void"],
+          "summary": "Announces that the page is about to be rebuilt in place (for example switching language), so components that\nmount in the next `durationMilliseconds` show their final state instead of replaying entrance effects.",
+          "examples": ["beginSoftNavigation();\nrouter.push(\"/pt\", { scroll: false });"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "isSoftNavigation",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/soft-navigation",
+          "signatures": ["isSoftNavigation(): boolean"],
+          "summary": "Whether a soft navigation is under way: components read it when they mount to skip entrance animations. Always\nfalse on the server and on a first visit.",
+          "examples": ["const [skipEntrance] = useState(isSoftNavigation);"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "markSoftNavigationDocument",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/soft-navigation",
+          "signatures": ["markSoftNavigationDocument(): void"],
+          "summary": "Marks the current document as rendered by a soft navigation (`<html data-soft-navigation>`), so CSS can turn off\ntime-based entrance animations for it while they would be playing (clear it with `endSoftNavigationDocument` once they\nare over, because the document can outlive the navigation): `:root[data-soft-navigation] .hero { animation: none }`. Does nothing\noutside a browser.",
+          "examples": ["markSoftNavigationDocument();"],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "endSoftNavigationDocument",
+          "kind": "function",
+          "import": "@sharadox/web-library/navigation/soft-navigation",
+          "signatures": ["endSoftNavigationDocument(): void"],
+          "summary": "Clears the mark set by `markSoftNavigationDocument`, so entrance animations play again for content that appears\nlater (call it once the entrances that were skipped would have finished). Does nothing outside a browser.",
+          "examples": ["setTimeout(endSoftNavigationDocument, 4000);"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "request/client-address",
+      "summary": "",
+      "exports": [
+        {
+          "name": "HeaderReader",
+          "kind": "interface",
+          "import": "@sharadox/web-library/request/client-address",
+          "signatures": ["interface HeaderReader"],
+          "summary": "Anything that reads request headers by name: a `Headers`, or what Next.js `headers()` returns.",
+          "examples": [],
+          "members": [
+            {
+              "name": "get",
+              "type": "(name: string): string | null",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "clientAddress",
+          "kind": "function",
+          "import": "@sharadox/web-library/request/client-address",
+          "signatures": ["clientAddress(headers: HeaderReader): string"],
+          "summary": "The visitor's address as the hosting platform reports it: the first entry of `x-forwarded-for` (the visitor; the\nrest are proxies), or \"unknown\". For rate limits and abuse checks, never stored with personal data.",
+          "examples": ["clientAddress(await headers()); // \"203.0.113.7\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "security/content-security-policy",
+      "summary": "",
+      "exports": [
+        {
+          "name": "contentSecurityPolicy",
+          "kind": "function",
+          "import": "@sharadox/web-library/security/content-security-policy",
+          "signatures": ["contentSecurityPolicy(properties: ContentSecurityPolicyOptions): string"],
+          "summary": "A strict Content-Security-Policy for a page that holds secrets: everything from the site\nitself, scripts only with this response's nonce and what they load themselves (`'strict-dynamic'`), style elements\nby nonce (style attributes stay allowed: they can't run code, and the pictures, fonts and reads that could leak\ndata through CSS are limited to the site), nothing framed and no framing, no plugins, no `<base>`, and every request\nupgraded to https. Other origins are allowed only where given, each an exact `https://host`. `vercelToolbar: true`\n(for preview deployments only, never production) adds Vercel's documented toolbar sources: vercel.live for scripts,\nreads, pictures, fonts and the one frame allowed, its live connection, and style elements by `'unsafe-inline'` instead\nof the nonce (scripts keep theirs). Pure: the same options give the same header.",
+          "examples": [
+            "const nonce = createNonce();\nresponse.headers.set(\"Content-Security-Policy\", contentSecurityPolicy({ nonce, connect: [\"https://account.example.com\"] }));\n// On a preview deployment, the Vercel Toolbar too:\ncontentSecurityPolicy({ nonce, vercelToolbar: process.env.VERCEL_ENV === \"preview\" });"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "createNonce",
+          "kind": "function",
+          "import": "@sharadox/web-library/security/content-security-policy",
+          "signatures": ["createNonce(): string"],
+          "summary": "A new nonce for one response: 128 random bits, base64.",
+          "examples": ["createNonce(); // \"q2Nf0x1sR7WmY9a8bC3dEw==\""],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "ContentSecurityPolicyOptions",
+          "kind": "interface",
+          "import": "@sharadox/web-library/security/content-security-policy/type",
+          "signatures": ["interface ContentSecurityPolicyOptions"],
+          "summary": "What a page's Content-Security-Policy allows beyond the site itself.",
+          "examples": [],
+          "members": [
+            {
+              "name": "nonce",
+              "type": "string",
+              "optional": false,
+              "summary": "This response's nonce (`createNonce`): only scripts and style elements carrying it run.",
+              "default": ""
+            },
+            {
+              "name": "connect",
+              "type": "readonly string[]",
+              "optional": true,
+              "summary": "Other origins the page may read from (`fetch`), each `https://host`: a sign-in site's session routes, for example.",
+              "default": ""
+            },
+            {
+              "name": "image",
+              "type": "readonly string[]",
+              "optional": true,
+              "summary": "Other origins pictures may come from: a sign-in site's profile pictures, for example.",
+              "default": ""
+            },
+            {
+              "name": "form",
+              "type": "readonly string[]",
+              "optional": true,
+              "summary": "Other origins forms may send to.",
+              "default": ""
+            },
+            {
+              "name": "development",
+              "type": "boolean",
+              "optional": true,
+              "summary": "The local development server: evaluating code allowed (React's debugging), and no upgrade to https.",
+              "default": ""
+            },
+            {
+              "name": "vercelToolbar",
+              "type": "boolean",
+              "optional": true,
+              "summary": "Allow the Vercel Toolbar (Vercel's documented sources; style elements by `'unsafe-inline'` instead of the nonce).\nFor preview deployments only, never production. Default false: the policy stays strict.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "security/security-header",
+      "summary": "",
+      "exports": [
+        {
+          "name": "DENIED_FEATURES",
+          "kind": "constant",
+          "import": "@sharadox/web-library/security/security-header",
+          "signatures": [
+            "DENIED_FEATURES: readonly [\"accelerometer\", \"autoplay\", \"browsing-topics\", \"camera\", \"clipboard-read\", \"display-capture\", \"encrypted-media\", \"gamepad\", \"geolocation\", \"gyroscope…"
+          ],
+          "summary": "The browser features denied to every page unless allowed: sensors, devices, capture, payments, reading the\nclipboard, tracking. Only names browsers know, so none logs an \"unrecognized feature\" error.",
+          "examples": [],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "securityHeaders",
+          "kind": "function",
+          "import": "@sharadox/web-library/security/security-header",
+          "signatures": ["securityHeaders(properties?: SecurityHeaderOptions): SecurityHeader[]"],
+          "summary": "The headers every response of a site that holds secrets carries (the Content-Security-Policy, which needs a nonce\nper page, is set apart): no referrer sent anywhere, no type sniffing, never framed, a browsing context of its own\n(no other window keeps a handle on it), and every powerful browser feature denied, except those `allowed`, which\nonly the site itself may use. For Next.js's `headers()`: later entries for the same header replace earlier ones.",
+          "examples": [
+            "headers: async () => [{ source: \"/:path*\", headers: securityHeaders({ allowed: [\"publickey-credentials-get\"] }) }]"
+          ],
+          "members": [],
+          "deprecated": null
+        },
+        {
+          "name": "SecurityHeader",
+          "kind": "interface",
+          "import": "@sharadox/web-library/security/security-header/type",
+          "signatures": ["interface SecurityHeader"],
+          "summary": "A response header, as Next.js's `headers()` configuration takes it.",
+          "examples": [],
+          "members": [
+            {
+              "name": "key",
+              "type": "string",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false,
+              "summary": "",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "SecurityHeaderOptions",
+          "kind": "interface",
+          "import": "@sharadox/web-library/security/security-header/type",
+          "signatures": ["interface SecurityHeaderOptions"],
+          "summary": "What `securityHeaders` lets the site do.",
+          "examples": [],
+          "members": [
+            {
+              "name": "allowed",
+              "type": "readonly string[]",
+              "optional": true,
+              "summary": "Browser features the site itself may use (`publickey-credentials-get` for passkeys); every other one is denied.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "text/separate",
+      "summary": "",
+      "exports": [
+        {
+          "name": "separate",
+          "kind": "function",
+          "import": "@sharadox/web-library/text/separate",
+          "signatures": ["separate(separator: string, ...parts: (string | false | null | undefined)[]): string"],
+          "summary": "Joins the parts that are set with a separator surrounded by spaces, skipping `false`, `null`, `undefined` and empty\nstrings. Pass `SEPARATOR` (from `…/text/separator`), the one every Sharadox text uses.",
+          "examples": ["separate(SEPARATOR, \"Contact\", \"Ana\", undefined); // \"Contact · Ana\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "text/separated",
+      "summary": "",
+      "exports": [
+        {
+          "name": "separated",
+          "kind": "function",
+          "import": "@sharadox/web-library/text/separated",
+          "signatures": ["separated(...parts: (string | false | null | undefined)[]): string"],
+          "summary": "Joins the parts that are set with the separator every Sharadox text uses (`SEPARATOR`, \"·\"), spaced on both sides,\nskipping `false`, `null`, `undefined` and empty strings.",
+          "examples": ["separated(\"Contact\", \"Ana (Café)\", undefined); // \"Contact · Ana (Café)\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "text/separator",
+      "summary": "",
+      "exports": [
+        {
+          "name": "SEPARATOR",
+          "kind": "constant",
+          "import": "@sharadox/web-library/text/separator",
+          "signatures": ["SEPARATOR: \"·\""],
+          "summary": "The separator every Sharadox text uses between labels side by side: titles (\"Sharadox · Simple\"), footers, tags,\nemail subjects. One constant, so it changes in one place for every site and library.",
+          "examples": ["separate(SEPARATOR, \"Velvet\", \"Midnight\"); // \"Velvet · Midnight\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "text/two-digit",
+      "summary": "",
+      "exports": [
+        {
+          "name": "twoDigits",
+          "kind": "function",
+          "import": "@sharadox/web-library/text/two-digit",
+          "signatures": ["twoDigits(count: number): string"],
+          "summary": "A count as two digits, the way numbered lists and steps show it: 1 is \"01\", 12 stays \"12\".",
+          "examples": ["twoDigits(3); // \"03\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-boolean",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isBoolean",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-boolean",
+          "signatures": ["isBoolean(value: unknown): value is boolean"],
+          "summary": "Whether a value is `true` or `false`.",
+          "examples": ["isBoolean(false); // true"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-defined",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isDefined",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-defined",
+          "signatures": ["isDefined(value: Value): value is NonNullable<Value>"],
+          "summary": "Whether a value is neither `undefined` nor `null`. Handy with `filter` to narrow arrays.",
+          "examples": ["[1, undefined, 2].filter(isDefined); // [1, 2] as number[]"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-non-empty-string",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isNonEmptyString",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-non-empty-string",
+          "signatures": ["isNonEmptyString(value: unknown): value is string"],
+          "summary": "Whether a value is a string with at least one character.",
+          "examples": ["isNonEmptyString(\"\"); // false"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-number",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isNumber",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-number",
+          "signatures": ["isNumber(value: unknown): value is number"],
+          "summary": "Whether a value is a finite number (not `NaN`, not `Infinity`).",
+          "examples": ["isNumber(1.5); // true\nisNumber(Number.NaN); // false"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-record",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isRecord",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-record",
+          "signatures": ["isRecord(value: unknown): value is Record<string, unknown>"],
+          "summary": "Whether a value is a plain object (an object literal or `Object.create(null)`), not an array, a date or `null`.",
+          "examples": ["isRecord({ a: 1 }); // true\nisRecord([]); // false"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "type-guard/is-string",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isString",
+          "kind": "function",
+          "import": "@sharadox/web-library/type-guard/is-string",
+          "signatures": ["isString(value: unknown): value is string"],
+          "summary": "Whether a value is a string.",
+          "examples": ["isString(\"a\"); // true\nisString(1); // false"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    }
+  ]
+}

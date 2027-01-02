@@ -1,28 +1,140 @@
 # @sharadox/web-library
 
-> General TypeScript utilities shared by every Sharadox library (no dependencies). Topic code moved to *-web-library topic packages (internationalization, metadata, style, consent, animation, scroll, pointer, form, time, test).
+> General TypeScript utilities shared by every Sharadox library and application: type guards, class names, HTML escaping, text joining, identifiers, math helpers, security headers and exhaustiveness checks.
 
-- type-guard/is-string → isString(value): value is string
-- type-guard/is-non-empty-string → isNonEmptyString(value)
-- type-guard/is-number → isNumber(value): finite numbers
-- type-guard/is-boolean → isBoolean(value)
-- type-guard/is-record → isRecord(value): plain objects
-- type-guard/is-defined → isDefined(value): not null/undefined
-- class-name → classNames(...names): joins truthy names
-- html/escape → escapeHtml(text)
-- text/separator → SEPARATOR "·", the one separator every Sharadox site and library uses
-- text/separate → separate(separator, ...parts): "a · b", skipping empty parts (pass SEPARATOR)
-- graphics/web-gl-support → supportsWebGl(): WebGL 2 or 1 available (false when refused or outside a browser); render a fallback instead of a WebGL scene
-- identifier/uuid-version-7 → uuidVersion7({ now?, random? }?): RFC 9562 UUID version 7 (48-bit millisecond time, then random; sorts by creation), e.g. a contact conversation identifier
-- text/separated → separated(...parts): separate with SEPARATOR, the one every Sharadox text uses
-- text/two-digit → twoDigits(count): 1 → "01" (numbered lists and steps)
-- request/client-address → clientAddress(headers): first x-forwarded-for entry, or "unknown" (rate limits, abuse checks)
-- math/clamp, math/radians, math/pseudo-random
-- assert/never → assertNever(value): throws; for exhaustive switches
-- Import by path: `import { isString } from "@sharadox/web-library/type-guard/is-string";`
-- License: Sharadox Open Source License 0.3.0
-- navigation/soft-navigation: beginSoftNavigation(ms=2000), isSoftNavigation() (shared on globalThis), markSoftNavigationDocument() + SOFT_NAVIGATION_ATTRIBUTE ("data-soft-navigation") — lets components skip entrance effects when a page is rebuilt in place (language switch)
-- navigation/new-tab: leavesSite(href, { domains? }) (any scheme like https:, mailto:, tel:, sms:, or //host, except web addresses on `domains` or their subdomains) and newTab(href, { domains? }) → { target: "_blank", rel: "noopener noreferrer" } or {} — every Sharadox site opens links that leave it in a new tab
-- navigation/soft-navigation endSoftNavigationDocument() clears the mark (the <html> element can outlive the navigation); layout/on-screen isOnScreen(element)
-- security/content-security-policy → contentSecurityPolicy({ nonce, connect?, image?, form?, development?, vercelToolbar? }): a strict Content-Security-Policy header value (default-src 'self'; script-src 'self' 'nonce-…' 'strict-dynamic'; style elements by nonce, style attributes allowed; img data: blob:; no frames, no framing, no objects, no base; upgrade-insecure-requests), other origins only where given, each exactly https://host (anything else throws); development: true adds 'unsafe-eval' and drops the https upgrade. vercelToolbar: true (preview deployments only, default false) adds Vercel's toolbar sources: script/connect/img/font/frame https://vercel.live, connect wss://ws-us3.pusher.com, img https://vercel.com, font https://assets.vercel.com, and style-src 'self' 'unsafe-inline' https://vercel.live with no nonce (scripts keep the nonce and 'strict-dynamic'). createNonce(): 128 random bits, base64. Pure.
-- security/security-header → securityHeaders({ allowed? }): [{ key, value }] for Next.js headers(): Referrer-Policy no-referrer, X-Content-Type-Options nosniff, X-Frame-Options DENY, Cross-Origin-Opener-Policy same-origin, Permissions-Policy denying DENIED_FEATURES except allowed ones (=(self))
+Full documentation: https://sharadox.com/en/documentation/web-library
+
+The small, general utilities every Sharadox library and application imports, so even one-liners are written once: type guards, class names, HTML escaping, joining labels, math helpers and exhaustiveness checks. No dependencies.
+
+Topic code lives in its own libraries. This package used to hold it up to version 0.4. Each topic's new home:
+
+| Topic                                                                   | Library                                      |
+| ----------------------------------------------------------------------- | -------------------------------------------- |
+| Languages, translations, locale redirects and links                     | `@sharadox/internationalization-web-library` |
+| Page metadata, sitemap, robots, manifest, structured data, share images | `@sharadox/metadata-web-library`             |
+| Styles (themes)                                                         | `@sharadox/style-web-library`                |
+| Cookie consent                                                          | `@sharadox/consent-web-library`              |
+| Reveal, scroll-lit words, in-view, count-up, marquee                    | `@sharadox/animation-web-library`            |
+| Smooth scrolling, active section                                        | `@sharadox/scroll-web-library`               |
+| Spotlight, tilt, custom cursor                                          | `@sharadox/pointer-web-library`              |
+| Bot checks, rate limit, contact forms                                   | `@sharadox/form-web-library`                 |
+| Time zones, opening hours, sunrise and sunset                           | `@sharadox/time-web-library`                 |
+| Playwright helpers and shared test suites                               | `@sharadox/test-web-library`                 |
+
+## Install
+
+```sh
+pnpm add @sharadox/web-library
+```
+
+## API
+
+Each export in a line: its signature and the first sentence of its JSDoc. Its properties, examples and the rest of its words: https://sharadox.com/en/documentation/web-library.
+
+### `@sharadox/web-library/assert/never`
+
+- `assertNever(value: never): never`: Marks code that can't be reached when every case of a union is handled: TypeScript reports an error if a case is added and forgotten, and calling it at run time throws.
+
+### `@sharadox/web-library/class-name`
+
+- `classNames(...names: (string | false | null | undefined)[]): string`: Joins the class names that are set, skipping `false`, `null`, `undefined` and empty strings.
+
+### `@sharadox/web-library/graphics/web-gl-support`
+
+- `supportsWebGl(): boolean`: Whether this browser can create a WebGL context (2 or 1).
+
+### `@sharadox/web-library/html/escape`
+
+- `escapeHtml(text: string): string`: Escapes text for safe use inside HTML, for example user input in an email body.
+
+### `@sharadox/web-library/identifier/uuid-version-7`
+
+- `uuidVersion7(properties?: { now?: number; random?: Uint8Array<ArrayBufferLike> }): string`: A new UUID version 7 (RFC 9562): the time in milliseconds first, then random bits, so identifiers sort by when they were made and never repeat.
+
+### `@sharadox/web-library/layout/on-screen`
+
+- `isOnScreen(element: Measurable): boolean`: Whether any part of an element is inside the viewport right now.
+
+### `@sharadox/web-library/math/clamp`
+
+- `clamp(value: number, minimum: number, maximum: number): number`: Keeps a value between a minimum and a maximum.
+
+### `@sharadox/web-library/math/pseudo-random`
+
+- `pseudoRandom(seed: number): number`: A deterministic number in [0, 1) for a seed: the same seed always gives the same value, so renders are stable.
+
+### `@sharadox/web-library/math/radians`
+
+- `radians(degrees: number): number`: Converts degrees to radians.
+
+### `@sharadox/web-library/navigation/new-tab`
+
+- `leavesSite(href: string, properties?: SameSiteOptions): boolean`: Whether a link leaves the site: anything that isn't one of its own paths (`/…`), sections (`#…`), relative addresses, or web addresses on its own `domains` (and their subdomains).
+- `newTab(href: string, options?: SameSiteOptions): { target?: "_blank"; rel?: "noopener noreferrer" }`: The attributes that open a link in a new tab when it leaves the site (see `leavesSite`), so the visitor keeps the page where they were while an email web app, a map or another site opens beside it; nothing for the site's own links, including those on its own `domains`.
+- `interface SameSiteOptions`: The site's own domains: links to them, or to any of their subdomains, stay in the same tab.
+
+### `@sharadox/web-library/navigation/soft-navigation`
+
+- `SOFT_NAVIGATION_ATTRIBUTE: "data-soft-navigation"`: The attribute a document gets when it was rendered by a soft navigation.
+- `beginSoftNavigation(durationMilliseconds?: number): void`: Announces that the page is about to be rebuilt in place (for example switching language), so components that mount in the next `durationMilliseconds` show their final state instead of replaying entrance effects.
+- `isSoftNavigation(): boolean`: Whether a soft navigation is under way: components read it when they mount to skip entrance animations.
+- `markSoftNavigationDocument(): void`: Marks the current document as rendered by a soft navigation (`<html data-soft-navigation>`), so CSS can turn off time-based entrance animations for it while they would be playing (clear it with `endSoftNavigationDocument` once they are over, because the document can outlive the navigation): `:root[data-soft-navigation] .hero { animation: none }`.
+- `endSoftNavigationDocument(): void`: Clears the mark set by `markSoftNavigationDocument`, so entrance animations play again for content that appears later (call it once the entrances that were skipped would have finished).
+
+### `@sharadox/web-library/request/client-address`
+
+- `interface HeaderReader`: Anything that reads request headers by name: a `Headers`, or what Next.js `headers()` returns.
+- `clientAddress(headers: HeaderReader): string`: The visitor's address as the hosting platform reports it: the first entry of `x-forwarded-for` (the visitor; the rest are proxies), or "unknown".
+
+### `@sharadox/web-library/security/content-security-policy`
+
+- `contentSecurityPolicy(properties: ContentSecurityPolicyOptions): string`: A strict Content-Security-Policy for a page that holds secrets: everything from the site itself, scripts only with this response's nonce and what they load themselves (`'strict-dynamic'`), style elements by nonce (style attributes stay allowed: they can't run code, and the pictures, fonts and reads that could leak data through CSS are limited to the site), nothing framed and no framing, no plugins, no `<base>`, and every request upgraded to https.
+- `createNonce(): string`: A new nonce for one response: 128 random bits, base64.
+- `interface ContentSecurityPolicyOptions`: What a page's Content-Security-Policy allows beyond the site itself.
+
+### `@sharadox/web-library/security/security-header`
+
+- `DENIED_FEATURES: readonly ["accelerometer", "autoplay", "browsing-topics", "camera", "clipboard-read", "display-capture", "encrypted-media", "gamepad", "geolocation", "gyroscope…`: The browser features denied to every page unless allowed: sensors, devices, capture, payments, reading the clipboard, tracking.
+- `securityHeaders(properties?: SecurityHeaderOptions): SecurityHeader[]`: The headers every response of a site that holds secrets carries (the Content-Security-Policy, which needs a nonce per page, is set apart): no referrer sent anywhere, no type sniffing, never framed, a browsing context of its own (no other window keeps a handle on it), and every powerful browser feature denied, except those `allowed`, which only the site itself may use.
+- `interface SecurityHeader`: A response header, as Next.js's `headers()` configuration takes it.
+- `interface SecurityHeaderOptions`: What `securityHeaders` lets the site do.
+
+### `@sharadox/web-library/text/separate`
+
+- `separate(separator: string, ...parts: (string | false | null | undefined)[]): string`: Joins the parts that are set with a separator surrounded by spaces, skipping `false`, `null`, `undefined` and empty strings.
+
+### `@sharadox/web-library/text/separated`
+
+- `separated(...parts: (string | false | null | undefined)[]): string`: Joins the parts that are set with the separator every Sharadox text uses (`SEPARATOR`, "·"), spaced on both sides, skipping `false`, `null`, `undefined` and empty strings.
+
+### `@sharadox/web-library/text/separator`
+
+- `SEPARATOR: "·"`: The separator every Sharadox text uses between labels side by side: titles ("Sharadox · Simple"), footers, tags, email subjects.
+
+### `@sharadox/web-library/text/two-digit`
+
+- `twoDigits(count: number): string`: A count as two digits, the way numbered lists and steps show it: 1 is "01", 12 stays "12".
+
+### `@sharadox/web-library/type-guard/is-boolean`
+
+- `isBoolean(value: unknown): value is boolean`: Whether a value is `true` or `false`.
+
+### `@sharadox/web-library/type-guard/is-defined`
+
+- `isDefined(value: Value): value is NonNullable<Value>`: Whether a value is neither `undefined` nor `null`.
+
+### `@sharadox/web-library/type-guard/is-non-empty-string`
+
+- `isNonEmptyString(value: unknown): value is string`: Whether a value is a string with at least one character.
+
+### `@sharadox/web-library/type-guard/is-number`
+
+- `isNumber(value: unknown): value is number`: Whether a value is a finite number (not `NaN`, not `Infinity`).
+
+### `@sharadox/web-library/type-guard/is-record`
+
+- `isRecord(value: unknown): value is Record<string, unknown>`: Whether a value is a plain object (an object literal or `Object.create(null)`), not an array, a date or `null`.
+
+### `@sharadox/web-library/type-guard/is-string`
+
+- `isString(value: unknown): value is string`: Whether a value is a string.

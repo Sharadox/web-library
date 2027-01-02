@@ -1,12 +1,13 @@
 {
   "name": "@sharadox/web-library",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "General TypeScript utilities shared by every Sharadox library and application: type guards, class names, HTML escaping, text joining, identifiers, math helpers, security headers and exhaustiveness checks.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
+    "./documentation.json": "./documentation.json",
     "./*/type": {
       "sharadox-source": "./source/*/type.ts",
       "types": "./distribution/*/type.d.ts"
@@ -22,7 +23,8 @@
     "LICENSE.md",
     "source/license",
     "llms.txt",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "documentation.json"
   ],
   "sideEffects": false,
   "engines": {
@@ -34,13 +36,13 @@
   },
   "scripts": {
     "build": "rm -rf distribution && tsc -p tsconfig.build.json",
-    "lint": "eslint --max-warnings=0 .",
+    "lint": "eslint --max-warnings=0 . && documentation-generate --check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
-    "documentation:build": "typedoc",
+    "documentation:build": "documentation-generate",
     "verify": "turbo run format:check lint type-check test:unit build",
     "prepare": "turborepo-configuration library && (husky || true)"
   },
@@ -66,11 +68,12 @@
     "turbo": "^2.11.13",
     "typedoc": "^0.28.20",
     "typescript": "6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "@sharadox/library-build-web-library": "0.4.1-development.70"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Sharadox/web-library.git"
   },
-  "homepage": "https://github.com/Sharadox/web-library#readme"
+  "homepage": "https://sharadox.com/en/documentation/web-library"
 }

@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/web-library`, newest first.
 
+## 0.14.1
+
+Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+
 ## 0.14.0
 
 contentSecurityPolicy takes vercelToolbar (default false, the policy unchanged): for preview deployments, Vercel's documented toolbar sources, and style elements by 'unsafe-inline' instead of the nonce.
