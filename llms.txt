@@ -91,6 +91,10 @@ Each export in a line: its signature and the first sentence of its JSDoc. Its pr
 - `interface HeaderReader`: Anything that reads request headers by name: a `Headers`, or what Next.js `headers()` returns.
 - `clientAddress(headers: HeaderReader): string`: The visitor's address as the hosting platform reports it: the first entry of `x-forwarded-for` (the visitor; the rest are proxies), or "unknown".
 
+### `@sharadox/web-library/request/loopback-request`
+
+- `isLoopbackRequest(headers: HeaderReader): boolean`: Whether a request came from this machine itself, by the connection's remote address: `next start` records it in `x-forwarded-for` when the client sent none, and a request through any proxy carries more than one entry.
+
 ### `@sharadox/web-library/security/content-security-policy`
 
 - `contentSecurityPolicy(properties: ContentSecurityPolicyOptions): string`: A strict Content-Security-Policy for a page that holds secrets: everything from the site itself, scripts only with this response's nonce and what they load themselves (`'strict-dynamic'`), style elements by nonce (style attributes stay allowed: they can't run code, and the pictures, fonts and reads that could leak data through CSS are limited to the site), nothing framed and no framing, no plugins, no `<base>`, and every request upgraded to https.

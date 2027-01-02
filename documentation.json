@@ -339,6 +339,22 @@
       ]
     },
     {
+      "name": "request/loopback-request",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isLoopbackRequest",
+          "kind": "function",
+          "import": "@sharadox/web-library/request/loopback-request",
+          "signatures": ["isLoopbackRequest(headers: HeaderReader): boolean"],
+          "summary": "Whether a request came from this machine itself, by the connection's remote address: `next start` records it in\n`x-forwarded-for` when the client sent none, and a request through any proxy carries more than one entry. Never the\nHost header, which names whatever the client writes. A client on this machine could still write the header itself,\nso a server whose routes depend on it listens on the loopback address alone (the shared Playwright configuration's\n`next start -H 127.0.0.1`): no other machine reaches it at all.",
+          "examples": ["if (!isLoopbackRequest(request.headers)) return new Response(null, { status: 404 });"],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
       "name": "security/content-security-policy",
       "summary": "",
       "exports": [

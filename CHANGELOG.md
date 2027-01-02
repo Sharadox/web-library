@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/web-library`, newest first.
 
 ## 0.15.0
 
-vercel-deployment: vercelDeployment, the one way to read which deployment this is (the target from VERCEL_TARGET_ENV, else VERCEL_ENV; the branch from VERCEL_GIT_COMMIT_REF), so a local test server given a build's target and branch renders the addresses its prerendered pages carry, with no Vercel marker set. Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
+loopback-request: isLoopbackRequest, whether a request came from this machine by the connection's remote address (what next start records in x-forwarded-for), never the Host header. vercel-deployment: vercelDeployment, the one way to read which deployment this is (the target from VERCEL_TARGET_ENV, else VERCEL_ENV; the branch from VERCEL_GIT_COMMIT_REF), so a local test server given a build's target and branch renders the addresses its prerendered pages carry, with no Vercel marker set. Documentation from its JSDoc: documentation.json, llms.txt and a short README, written by documentation-generate; a shorter agent guide.
 
 ## 0.14.0
 
