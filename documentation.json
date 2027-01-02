@@ -40,6 +40,49 @@
       ]
     },
     {
+      "name": "deployment/vercel-deployment",
+      "summary": "",
+      "exports": [
+        {
+          "name": "VercelDeployment",
+          "kind": "interface",
+          "import": "@sharadox/web-library/deployment/vercel-deployment",
+          "signatures": ["interface VercelDeployment"],
+          "summary": "A deployment's target and branch.",
+          "examples": [],
+          "members": [
+            {
+              "name": "target",
+              "type": "\"production\" | \"preview\" | \"development\"",
+              "optional": false,
+              "summary": "`production`, `preview`, or `development` for anything else (a local server), never production by mistake.",
+              "default": ""
+            },
+            {
+              "name": "branch",
+              "type": "string",
+              "optional": false,
+              "summary": "The git branch it was built from (`index`, `development`, `<feature>.development`), or empty.",
+              "default": ""
+            }
+          ],
+          "deprecated": null
+        },
+        {
+          "name": "vercelDeployment",
+          "kind": "function",
+          "import": "@sharadox/web-library/deployment/vercel-deployment",
+          "signatures": ["vercelDeployment(environment?: Record<string, string | undefined>): VercelDeployment"],
+          "summary": "Which deployment this is, the one way every site and library reads it: the target from `VERCEL_TARGET_ENV` (Vercel\nsets it at build and at run time), else `VERCEL_ENV`, and the branch from `VERCEL_GIT_COMMIT_REF`. A local test\nserver given a build's target and branch (the shared Playwright configuration does, from `.vercel/build.json`) then\nrenders on request the same addresses the build's prerendered pages carry, with none of the markers (`VERCEL`,\n`VERCEL_ENV`, `VERCEL_URL`) that keep test routes closed.",
+          "examples": [
+            "vercelDeployment(process.env); // { target: \"preview\", branch: \"menu.development\" } on that branch's preview"
+          ],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
       "name": "graphics/web-gl-support",
       "summary": "",
       "exports": [
@@ -290,6 +333,22 @@
           "signatures": ["clientAddress(headers: HeaderReader): string"],
           "summary": "The visitor's address as the hosting platform reports it: the first entry of `x-forwarded-for` (the visitor; the\nrest are proxies), or \"unknown\". For rate limits and abuse checks, never stored with personal data.",
           "examples": ["clientAddress(await headers()); // \"203.0.113.7\""],
+          "members": [],
+          "deprecated": null
+        }
+      ]
+    },
+    {
+      "name": "request/loopback-request",
+      "summary": "",
+      "exports": [
+        {
+          "name": "isLoopbackRequest",
+          "kind": "function",
+          "import": "@sharadox/web-library/request/loopback-request",
+          "signatures": ["isLoopbackRequest(headers: HeaderReader): boolean"],
+          "summary": "Whether a request came from this machine itself, by the connection's remote address: `next start` records it in\n`x-forwarded-for` when the client sent none, and a request through any proxy carries more than one entry. Never the\nHost header, which names whatever the client writes. A client on this machine could still write the header itself,\nso a server whose routes depend on it listens on the loopback address alone (the shared Playwright configuration's\n`next start -H 127.0.0.1`): no other machine reaches it at all.",
+          "examples": ["if (!isLoopbackRequest(request.headers)) return new Response(null, { status: 404 });"],
           "members": [],
           "deprecated": null
         }

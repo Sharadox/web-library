@@ -39,6 +39,11 @@ Each export in a line: its signature and the first sentence of its JSDoc. Its pr
 
 - `classNames(...names: (string | false | null | undefined)[]): string`: Joins the class names that are set, skipping `false`, `null`, `undefined` and empty strings.
 
+### `@sharadox/web-library/deployment/vercel-deployment`
+
+- `interface VercelDeployment`: A deployment's target and branch.
+- `vercelDeployment(environment?: Record<string, string | undefined>): VercelDeployment`: Which deployment this is, the one way every site and library reads it: the target from `VERCEL_TARGET_ENV` (Vercel sets it at build and at run time), else `VERCEL_ENV`, and the branch from `VERCEL_GIT_COMMIT_REF`.
+
 ### `@sharadox/web-library/graphics/web-gl-support`
 
 - `supportsWebGl(): boolean`: Whether this browser can create a WebGL context (2 or 1).
@@ -85,6 +90,10 @@ Each export in a line: its signature and the first sentence of its JSDoc. Its pr
 
 - `interface HeaderReader`: Anything that reads request headers by name: a `Headers`, or what Next.js `headers()` returns.
 - `clientAddress(headers: HeaderReader): string`: The visitor's address as the hosting platform reports it: the first entry of `x-forwarded-for` (the visitor; the rest are proxies), or "unknown".
+
+### `@sharadox/web-library/request/loopback-request`
+
+- `isLoopbackRequest(headers: HeaderReader): boolean`: Whether a request came from this machine itself, by the connection's remote address: `next start` records it in `x-forwarded-for` when the client sent none, and a request through any proxy carries more than one entry.
 
 ### `@sharadox/web-library/security/content-security-policy`
 
